@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text Display</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    input[type="text"] {
+      padding: 8px;
+      width: 65%;
+    }
+    button {
+      padding: 8px 14px;
+    }
+    #output {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="myForm">
+    <input type="text" id="userInput" placeholder="Type something..." required>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="output"></p>
+
+  <script>
+    const form = document.getElementById("myForm");
+    const input = document.getElementById("userInput");
+    const output = document.getElementById("output");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();           // stop page reload
+      output.textContent = input.value; // show text in paragraph
+      output.style.color = "blue";      // make it blue
+    });
+
+    output.addEventListener("mouseover", function () {
+      output.style.color = "green";
+    });
+
+    output.addEventListener("mouseout", function () {
+      output.style.color = "blue";
+    });
+  </script>
+
+</body>
+</html>
