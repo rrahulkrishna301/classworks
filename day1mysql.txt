@@ -1,0 +1,21 @@
+CREATE TABLE students (
+  id INT,
+  name VARCHAR(50),
+  age INT,
+  department VARCHAR(50),
+  grade INT
+);
+
+INSERT INTO students (id, name, age, department, grade) VALUES
+(1, 'John Smith', 21, 'Computer Science', 90),
+(2, 'Davis', 19, 'Physics', 78),
+(3, 'Michael Brown', 22, 'Mathematics', 85),
+(4, 'Sarah Wilson', 20, 'Physics', 66);
+
+SELECT * FROM students WHERE age > 20;
+
+SELECT * FROM students WHERE department IN ('Computer Science', 'Physics');
+
+SELECT * FROM students WHERE grade = 90;
+
+SELECT * FROM students WHERE grade BETWEEN 70 AND 90;
