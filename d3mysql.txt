@@ -1,0 +1,30 @@
+CREATE TABLE products (
+  id INT,
+  name VARCHAR(50),
+  category VARCHAR(50),
+  price INT,
+  in_stock VARCHAR(3)
+);
+
+INSERT INTO products (id, name, category, price, in_stock) VALUES
+(1, 'Laptop', 'Electronics', 1200, 'Yes'),
+(2, 'Headphones', 'Electronics', 450, 'Yes'),
+(3, 'Desk Chair', 'Furniture', 800, 'No'),
+(4, 'Notebook', 'Stationery', 50, 'Yes'),
+(5, 'Smartphone', 'Electronics', 1500, 'No'),
+(6, 'Table Lamp', 'Furniture', 300, 'No');
+
+-- Q1: Unique categories
+SELECT DISTINCT category FROM products;
+
+-- Q2: In stock and price less than 500
+SELECT * FROM products WHERE in_stock = 'Yes' AND price < 500;
+
+-- Q3: Not in stock or price greater than 1000
+SELECT * FROM products WHERE in_stock = 'No' OR price > 1000;
+
+-- Q4: Names and prices, highest to lowest
+SELECT name, price FROM products ORDER BY price DESC;
+
+-- Q5: Price with 18% tax
+SELECT name, price * 1.18 AS price_with_tax FROM products;
