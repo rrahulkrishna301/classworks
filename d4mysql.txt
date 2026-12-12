@@ -1,0 +1,32 @@
+-- Create the table
+CREATE TABLE online_bookstore (
+    book_id INT PRIMARY KEY,
+    title   VARCHAR(100),
+    author  VARCHAR(100),
+    price   INT,
+    stock   INT
+);
+
+-- 1. Add the 3 books
+INSERT INTO online_bookstore (book_id, title, author, price, stock) VALUES
+(1, 'Learn SQL', 'John Smith', 400, 10),
+(2, 'Mastering Python', 'Jane Doe', 600, 5),
+(3, 'HTML & CSS Basics', 'Alan Webb', 300, 8);
+
+-- 2. Increase price of 'Learn SQL' by 50 and set stock to 12
+UPDATE online_bookstore
+SET price = price + 50,
+    stock = 12
+WHERE title = 'Learn SQL';
+
+-- 3. Decrease stock by 2 where price is greater than 500
+UPDATE online_bookstore
+SET stock = stock - 2
+WHERE price > 500;
+
+-- 4. Delete the book with book_id = 3
+DELETE FROM online_bookstore
+WHERE book_id = 3;
+
+-- View the final result
+SELECT * FROM online_bookstore;
