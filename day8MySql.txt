@@ -1,0 +1,22 @@
+-- 1. Create a new database named GroceryShop
+CREATE DATABASE GroceryShop;
+
+-- 2. Select and use the GroceryShop database
+USE GroceryShop;
+
+-- 3. Create the products table with product_id as the primary key, product_name as text, and price as a number
+CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(100),
+    price DECIMAL(10, 2)
+);
+
+-- 4. Add a new text column called category to the products table
+ALTER TABLE products
+ADD COLUMN category VARCHAR(100);
+
+-- 5. Remove all rows/items from the products table while keeping the table structure intact
+TRUNCATE TABLE products;
+
+-- 6. Delete the entire GroceryShop database as it is no longer needed
+DROP DATABASE GroceryShop;
