@@ -1,0 +1,56 @@
+-- 1. Create and select the database
+CREATE DATABASE IF NOT EXISTS library;
+USE library;
+
+-- 2. Create tables
+DROP TABLE IF EXISTS borrowers;
+DROP TABLE IF EXISTS books;
+
+CREATE TABLE books (
+    book_id INT PRIMARY KEY,
+    title   VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE borrowers (
+    borrower_id INT PRIMARY KEY,
+    name        VARCHAR(100) NOT NULL,
+    book_id     INT NULL,
+    FOREIGN KEY (book_id) REFERENCES books(book_id)
+);
+
+-- 3. Insert data
+INSERT INTO books (book_id, title) VALUES
+(1, 'The Alchemist'),
+(2, 'The Power of Now'),
+(3, 'Think and Grow Rich'),
+(4, 'Clean Code');
+
+INSERT INTO borrowers (borrower_id, name, book_id) VALUES
+(101, 'Alice',   1),
+(102, 'Bob',     2),
+(103, 'Charlie', NULL);
+
+
+-- 4. Queries
+
+
+-- Task 1: All books with the borrower's name (if borrowed)
+SELECT b.book_id, b.title, br.name AS borrower
+FROM books b
+LEFT JOIN borrowers br ON b.book_id = br.book_id;
+
+-- Task 2: All borrowers with book details (if any)
+SELECT br.borrower_id, br.name, b.book_id, b.title
+FROM borrowers br
+LEFT JOIN books b ON br.book_id = b.book_id;
+
+-- Task 3: Books that have not been borrowed
+SELECT b.book_id, b.title
+FROM books b
+LEFT JOIN borrowers br ON b.book_id = br.book_id
+WHERE br.book_id IS NULL;
+
+-- Task 4: All borrowers, even those with no book
+SELECT br.borrower_id, br.name, b.title
+FROM borrowers br
+LEFT JOIN books b ON br.book_id = b.book_id;
